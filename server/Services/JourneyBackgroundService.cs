@@ -24,11 +24,18 @@ namespace server.Services
             {
                 try
                 {
-                    using var scope = _scopeFactory.CreateScope();
-                    var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-                    var journeyService = new JourneyService(context);
+                    var cycle = RunCycleAsync(stoppingToken);
 
-                    await journeyService.CheckConnectionsAsync(stoppingToken);
+                    // odczyt Exception, żeby błąd porzuconego cyklu nie trafił do UnobservedTaskException
+                    _ = cycle.ContinueWith(
+                        t => t.Exception,
+                        CancellationToken.None,
+                        TaskContinuationOptions.OnlyOnFaulted | TaskContinuationOptions.ExecuteSynchronously,
+                        TaskScheduler.Default);
+
+                    // WaitAsync, bo Npgsql ignoruje token podczas handshake
+                    // i zatrzymanie czekałoby do Timeout z connection stringa
+                    await cycle.WaitAsync(stoppingToken);
                 }
                 catch (Exception) when (stoppingToken.IsCancellationRequested)
                 {
@@ -43,6 +50,16 @@ namespace server.Services
                 //  sprawdzaj co 10 minut
                 await Task.Delay(TimeSpan.FromMinutes(10), stoppingToken);
             }
+        }
+
+        // Scope należy do cyklu: porzucony przy zatrzymaniu zwalnia go dopiero po końcu zapytania.
+        private async Task RunCycleAsync(CancellationToken stoppingToken)
+        {
+            using var scope = _scopeFactory.CreateScope();
+            var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            var journeyService = new JourneyService(context);
+
+            await journeyService.CheckConnectionsAsync(stoppingToken);
         }
 
         // Bez ex.Message i bez przekazywania ex do loggera:
