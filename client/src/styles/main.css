@@ -5,7 +5,20 @@
 .home-container {
   font-family: "Segoe UI", sans-serif;
   background: #f7f7f7;
-  min-height: 150vh;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  min-height: 100vh;
+}
+
+.home-container main {
+  flex: 1;
+  padding-bottom: 30px;
+}
+
+/* globalne body ma min-height: 120vh - na stronie głównej dawałoby to pustkę pod stopką */
+body:has(.home-container) {
+  min-height: 100%;
 }
 
 /* =========================================
@@ -62,8 +75,9 @@
   border: 2px solid #006496;
   border-radius: 6px;
   padding: 20px;
+  box-sizing: border-box;
   width: 80%;
-  max-width: 800px;
+  max-width: 844px; /* jak .map-wrapper */
   box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.1);
 }
 
@@ -77,7 +91,7 @@
   justify-content: center;
   gap: 10px;
   margin-bottom: 15px;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
 }
 
 .input-group {
@@ -242,17 +256,88 @@
 .map-wrapper {
   display: flex;
   justify-content: center;
-  width: 100%;
-  max-width: 845px;
+  width: 80%;
+  max-width: 844px; /* jak .search-box */
 }
 
 .map-section .leaflet-container {
-  width: 80%;
-  max-width: 900px;
+  box-sizing: border-box;
   height: 70vh;
   border: 2px solid #006496;
   border-radius: 6px;
   box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* =========================================
+   === STOPKA STRONY GŁÓWNEJ ===
+========================================= */
+
+.home-footer {
+  padding: 8px;
+  border-top: 1px solid #d9d9d9;
+  color: #006496;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* =========================================
+   === STRONA GŁÓWNA - MOBILE ===
+========================================= */
+
+@media (max-width: 768px) {
+  .home-container .search-box,
+  .home-container .map-wrapper {
+    width: calc(100% - 24px);
+  }
+
+  .home-container .search-box {
+    padding: 12px;
+  }
+
+  .home-container .inputs-row {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .home-container .input-group {
+    position: relative;
+    justify-content: center;
+  }
+
+  .home-container .input-group input[type="text"] {
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* wyrównanie pól: miejsce po stronie bez ikony */
+  .home-container .input-group input:first-child {
+    margin-left: 26px;
+  }
+
+  .home-container .input-group input:last-child {
+    margin-right: 26px;
+  }
+
+  .home-container .calendar-popup {
+    top: 100%;
+    right: 0;
+    z-index: 1001; /* nad kontrolkami mapy */
+  }
+
+  .home-container .search-table {
+    font-size: 11px;
+    overflow-wrap: anywhere;
+  }
+
+  .home-container .search-table th,
+  .home-container .search-table td {
+    padding: 8px 1px;
+  }
+
+  .home-container .search-table th {
+    font-size: 10px;
+  }
 }
 
 /* =========================================
