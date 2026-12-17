@@ -7,6 +7,7 @@ import iconCalendar from "../assets/calendar.png";
 import iconClock from "../assets/clock.png";
 import DatePicker from "react-datepicker";
 import MapPage from "./MapPage";
+import Footer from "../components/Footer";
 import "react-datepicker/dist/react-datepicker.css";
 import { pl } from "date-fns/locale";
 import { useState, useRef, useEffect } from "react";
@@ -27,6 +28,7 @@ export default function HomePage() {
   const [openTime, setOpenTime] = useState(false);
   const [rides, setRides] = useState([]);
   const [loadingRides, setLoadingRides] = useState(false);
+  const [searched, setSearched] = useState(false);
 
   const calendarRef = useRef(null);
   const timeRef = useRef(null);
@@ -80,6 +82,7 @@ export default function HomePage() {
 
     setLoadingRides(true);
     setRides([]);
+    setSearched(true);
 
     try {
       const res = await fetch(
@@ -347,7 +350,7 @@ export default function HomePage() {
               </div>
             )}
 
-            {!loadingRides && rides.length === 0 && (
+            {searched && !loadingRides && rides.length === 0 && (
               <p style={{ textAlign: "center", color: "#777", marginTop: 20 }}>
                 Brak połączeń dla podanych parametrów.
               </p>
@@ -360,6 +363,8 @@ export default function HomePage() {
           <MapPage />
         </section>
       </main>
+
+      <Footer />
     </div>
   );
 }

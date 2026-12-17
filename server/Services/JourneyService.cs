@@ -17,12 +17,12 @@ namespace server.Services
         /// Sprawdza, czy użytkownik zdąży na przesiadki w swoich podróżach.
         /// Jeśli nie, ustawia HasWarning=true i proponuje alternatywną trasę.
         /// </summary>
-        public async Task CheckConnectionsAsync()
+        public async Task CheckConnectionsAsync(CancellationToken cancellationToken)
         {
             var journeys = await _context.Journeys
                 .Include(j => j.Segments)
                     .ThenInclude(s => s.Ride)
-                .ToListAsync();
+                .ToListAsync(cancellationToken);
 
             foreach (var journey in journeys)
             {
@@ -51,7 +51,7 @@ namespace server.Services
                                         r.ScheduledDeparture > next.ScheduledDeparture)
                             .OrderBy(r => r.ScheduledDeparture)
                             .Select(r => $"Alternatywa: {r.TransportType} {r.LineNumber} o {r.ScheduledDeparture:HH:mm}")
-                            .FirstOrDefaultAsync();
+                            .FirstOrDefaultAsync(cancellationToken);
 
                         break;
                     }
@@ -68,7 +68,7 @@ namespace server.Services
                     journey.SuggestedAlternative = null;
                 }
 
-                await _context.SaveChangesAsync();
+                await _context.SaveChangesAsync(cancellationToken);
             }
         }
     }
