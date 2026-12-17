@@ -17,7 +17,7 @@ test('renders the home page with the connection search form', async () => {
   expect(screen.getByPlaceholderText('Skąd jedziemy?')).toBeInTheDocument();
   expect(screen.getByPlaceholderText('Dokąd jedziemy?')).toBeInTheDocument();
   expect(screen.getByRole('button', { name: 'Szukaj' })).toBeInTheDocument();
-  expect(screen.getByRole('contentinfo')).toHaveTextContent('test');
+  expect(screen.getByRole('contentinfo')).toHaveTextContent('test tekst');
   expect(screen.queryByText(/Brak połączeń/)).not.toBeInTheDocument();
   // waitFor also lets the map report fetch settle before the test ends
   await waitFor(() =>
