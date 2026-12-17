@@ -158,8 +158,24 @@ body:has(.home-container) {
   box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.15);
 }
 
+/* dni w kalendarzu: nadpisanie niebieskiego z react-datepicker.css */
+.react-datepicker .react-datepicker__day--keyboard-selected {
+  background-color: #ffe3e3;
+}
+
+.react-datepicker .react-datepicker__day--selected {
+  background-color: #c62828;
+  color: #fff;
+}
+
+.react-datepicker .react-datepicker__day--selected:hover,
+.react-datepicker .react-datepicker__day--keyboard-selected:hover {
+  background-color: #8e1b1b;
+  color: #fff;
+}
+
 .react-datepicker__time-list-item--selected {
-  background-color: #006496 !important;
+  background-color: #c62828 !important;
   color: white !important;
 }
 
@@ -228,7 +244,7 @@ body:has(.home-container) {
 }
 
 .search-btn {
-  background: #006496;
+  background: #c62828;
   color: white;
   font-weight: bold;
   border: none;
@@ -239,7 +255,7 @@ body:has(.home-container) {
 }
 
 .search-btn:hover {
-  background: #0453a1;
+  background: #8e1b1b;
   transform: scale(1.02);
 }
 
@@ -408,7 +424,7 @@ body {
   left: 0;
   width: 100%;
   height: 3px;
-  background: linear-gradient(90deg, #006496, #00aaff);
+  background: linear-gradient(90deg, #c62828, #ff5252);
   border-radius: 2px;
   animation: slideUnderline 0.4s ease;
 }
@@ -451,31 +467,31 @@ body {
 .auth-form-r input {
   width: 82.5%;
   padding: 12px 42px 12px 14px;
-  border: 1px solid #006496;
+  border: 1px solid #c62828;
   border-radius: 6px;
   font-size: 15px;
   transition: all 0.2s ease;
   outline: none;
-  background-color: #eef6ff;
+  background-color: #fff0f0;
 }
 
 .auth-form-c input {
   width: 85%;
   padding: 12px 42px 12px 14px;
-  border: 1px solid #006496;
+  border: 1px solid #c62828;
   border-radius: 6px;
   font-size: 15px;
   transition: all 0.2s ease;
   outline: none;
-  background-color: #eef6ff;
+  background-color: #fff0f0;
 }
 
 .auth-form input:focus,
 .auth-form-f input:focus,
 .auth-form-c input:focus,
 .auth-form-r input:focus {
-  border-color: #00b3ff;
-  box-shadow: 0 0 6px rgba(0, 160, 255, 0.4);
+  border-color: #c62828;
+  box-shadow: 0 0 6px rgba(198, 40, 40, 0.4);
   background-color: #fff;
 }
 
@@ -501,7 +517,7 @@ body {
 
 /* === PRZYCISKI === */
 .auth-button {
-  background: #006496;
+  background: #c62828;
   color: white;
   font-weight: bold;
   border: none;
@@ -517,8 +533,8 @@ body {
 
 .auth-button:hover {
   transform: scale(1.03);
-  background: #0453a1;
-  box-shadow: 0 4px 12px rgba(0, 150, 255, 0.25);
+  background: #8e1b1b;
+  box-shadow: 0 4px 12px rgba(198, 40, 40, 0.25);
 }
 
 /* === LINKI === */
@@ -555,7 +571,7 @@ body {
   justify-content: center;
   align-items: flex-start;
   min-height: 90vh;
-  background: #f7f9fc;
+  background: #fdf7f7;
   padding: 40px 20px;
 }
 
@@ -600,7 +616,7 @@ body {
 .avatar-circle {
   width: 70px;
   height: 70px;
-  background: #006496;
+  background: #c62828;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -632,8 +648,8 @@ body {
 }
 
 .stat-card {
-  background: #f1f8fc;
-  border: 1px solid #cce6f9;
+  background: #fff0f0;
+  border: 1px solid #f6caca;
   border-radius: 10px;
   padding: 12px 20px;
   width: 30%;
@@ -661,7 +677,7 @@ body {
 }
 
 .profile-btn {
-  background: #006496;
+  background: #c62828;
   color: #fff;
   border: none;
   border-radius: 6px;
@@ -677,7 +693,7 @@ body {
 }
 
 .profile-btn:hover {
-  background: #0453a1;
+  background: #8e1b1b;
   transform: scale(1.03);
 }
 
@@ -867,7 +883,7 @@ body {
 }
 
 .alert-btn {
-  background: #006496;
+  background: #c62828;
   color: white;
   font-weight: bold;
   border: none;
@@ -878,7 +894,7 @@ body {
 }
 
 .alert-btn:hover {
-  background: #0453a1;
+  background: #8e1b1b;
   transform: scale(1.02);
 }
 
@@ -903,12 +919,12 @@ body {
 .ride-panel {
   max-width: 900px;
   margin: 40px auto;
-  background: #001a33;
+  background: #3b0a0a;
   color: #e6f3ff;
   border-radius: 8px;
   padding: 30px;
-  box-shadow: 0 4px 20px rgba(0, 102, 204, 0.3);
-  border: 2px solid #00b3ff;
+  box-shadow: 0 4px 20px rgba(198, 40, 40, 0.3);
+  border: 2px solid #ff5252;
 }
 
 .ride-panel h2 {
@@ -922,12 +938,12 @@ body {
 .ride-table th {
   text-align: left;
   padding: 10px;
-  border-bottom: 2px solid #00b3ff;
+  border-bottom: 2px solid #ff5252;
 }
 
 .ride-table td {
   padding: 12px 10px;
-  border-bottom: 1px solid #004c80;
+  border-bottom: 1px solid #8e1b1b;
 }
 
 /* === WYNIKI WYSZUKIWANIA === */
@@ -951,7 +967,7 @@ body {
 .ride-table td {
   text-align: center;
   padding: 12px 10px;
-  border-bottom: 1px solid #0077b6;
+  border-bottom: 1px solid #c62828;
   vertical-align: middle;
 }
 
@@ -959,8 +975,8 @@ body {
 .ride-table th {
   color: #004c80;
   font-weight: bold;
-  border-bottom: 2px solid #0077b6;
-  background: #eaf6ff;
+  border-bottom: 2px solid #c62828;
+  background: #ffeaea;
 }
 
 /* === STATUS DOT – CENTROWANIE === */
@@ -1033,7 +1049,7 @@ body {
 }
 
 .dashboard-grid button {
-  background: #006496;
+  background: #c62828;
   color: white;
   border: none;
   border-radius: 6px;
@@ -1045,7 +1061,7 @@ body {
 }
 
 .dashboard-grid button:hover {
-  background: #0453a1;
+  background: #8e1b1b;
   transform: scale(1.03);
 }
 
@@ -1068,7 +1084,7 @@ body,
   position: absolute;
   top: 20px;
   left: 20px;
-  background: #005b8f;
+  background: #c62828;
   color: white;
   text-decoration: none;
   font-weight: 600;
@@ -1078,7 +1094,7 @@ body,
 }
 
 .back-btn:hover {
-  background: #0077b6;
+  background: #8e1b1b;
   transform: translateX(-3px);
 }
 
@@ -1140,11 +1156,11 @@ body,
 
 /* === Edytuj === */
 .table-btn.edit {
-  background: #007bff;
-  border: 1px solid #0064cc;
+  background: #8e1b1b;
+  border: 1px solid #5f0f0f;
 }
 .table-btn.edit:hover {
-  background: #0453a1;
+  background: #6d1212;
   transform: scale(1.05);
 }
 
@@ -1208,21 +1224,21 @@ body,
 }
 
 .ride-card {
-  border: 1px solid #006496;
+  border: 1px solid #c62828;
   border-radius: 8px;
   padding: 12px 16px;
   margin-bottom: 10px;
   cursor: pointer;
   transition: 0.2s ease;
-  background: #f9fbfd;
+  background: #fdf9f9;
 }
 .ride-card:hover {
-  background: #eaf4ff;
+  background: #ffeaea;
   transform: scale(1.01);
 }
 .ride-card.selected {
-  border: 2px solid #00a0e0;
-  background: #e0f7ff;
+  border: 2px solid #c62828;
+  background: #ffe3e3;
 }
 
 .ride-header {
@@ -1278,12 +1294,12 @@ body,
 .alerts-panel {
   max-width: 1000px;
   margin: 40px auto;
-  background: #001a33;
+  background: #3b0a0a;
   color: #e6f3ff;
   border-radius: 8px;
   padding: 30px;
-  box-shadow: 0 4px 20px rgba(0, 102, 204, 0.3);
-  border: 2px solid #00b3ff;
+  box-shadow: 0 4px 20px rgba(198, 40, 40, 0.3);
+  border: 2px solid #ff5252;
 }
 
 .alerts-panel h2 {
@@ -1305,15 +1321,15 @@ body,
 .alerts-table td {
   text-align: center;
   padding: 12px 10px;
-  border-bottom: 1px solid #004c80;
+  border-bottom: 1px solid #8e1b1b;
   vertical-align: middle;
 }
 
 .alerts-table th {
   color: #004c80;
   font-weight: bold;
-  border-bottom: 2px solid #00b3ff;
-  background: #eaf6ff;
+  border-bottom: 2px solid #ff5252;
+  background: #ffeaea;
 }
 
 /* === PRZYCISKI AKCJI === */
